@@ -1,0 +1,235 @@
+:root {
+    --bg-color: #121212;
+    --card-bg: #1e1e1e;
+    --text-primary: #e0e0e0;
+    --text-secondary: #aaaaaa;
+    --neon-blue: #00bcd4;
+    --neon-green: #00e676;
+    --alert-red: #ff1744;
+    --warning-yellow: #ffea00;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    display: flex;
+    justify-content: center;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 600px; /* Limita largura no PC para parecer app */
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* --- HEADER --- */
+header { text-align: center; margin-bottom: 30px; }
+.highlight { color: var(--neon-blue); }
+
+.status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.connection { display: flex; align-items: center; gap: 5px; }
+.status-dot {
+    width: 10px; height: 10px;
+    background-color: #555;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+h2 { margin: 5px 0; color: var(--neon-blue); }
+.last-update { font-size: 0.8rem; color: #666; }
+
+/* --- CARDS --- */
+.dashboard-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    border: 1px solid #333;
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-secondary);
+    font-weight: bold;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+.valor-grande { font-size: 3.5rem; font-weight: bold; }
+.unidade { font-size: 1.2rem; color: var(--text-secondary); }
+.status-label {
+    text-align: center;
+    margin-top: 10px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    font-size: 0.9rem;
+    background: #2a2a2a;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+/* --- TERMÔMETRO VISUAL --- */
+.card-body-row { display: flex; align-items: center; justify-content: space-around; }
+
+.termometro-container {
+    height: 100px; width: 40px;
+    display: flex; justify-content: center;
+}
+.termometro-vidro {
+    width: 15px; height: 100%;
+    background: #333;
+    border-radius: 10px;
+    position: relative;
+    border: 2px solid #555;
+    display: flex; align-items: flex-end; /* Líquido começa embaixo */
+    padding: 2px;
+}
+.termometro-liquido {
+    width: 100%;
+    height: 0%; /* O JS VAI MUDAR ISSO */
+    background-color: var(--neon-blue);
+    border-radius: 8px;
+    transition: height 1s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.5s;
+}
+
+/* --- VIBRAÇÃO & Animação --- */
+.card-body-center { display: flex; align-items: center; justify-content: space-around;}
+.big-icon { font-size: 4rem; color: var(--neon-green); transition: color 0.3s; }
+
+/* Classe que o JS vai adicionar para tremer */
+.vibrando-muito {
+    color: var(--alert-red);
+    animation: shake 0.5s infinite;
+}
+
+@keyframes shake {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    20% { transform: translate(-3px, 0px) rotate(1deg); }
+    30% { transform: translate(3px, 2px) rotate(0deg); }
+    40% { transform: translate(1px, -1px) rotate(1deg); }
+    50% { transform: translate(-1px, 2px) rotate(-1deg); }
+    60% { transform: translate(-3px, 1px) rotate(0deg); }
+    70% { transform: translate(3px, 1px) rotate(-1deg); }
+    80% { transform: translate(-1px, -1px) rotate(1deg); }
+    90% { transform: translate(1px, 2px) rotate(0deg); }
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+/* --- BUTTONS --- */
+.actions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Divide em 2 colunas iguais */
+    gap: 15px;
+    margin-top: 25px;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: flex;
+    flex-direction: column; /* Ícone em cima do texto */
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-size: 0.9rem;
+}
+
+/* Efeito de clique (afunda o botão) */
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* Botão Vermelho - Estilo Sólido (Urgência) */
+.btn-danger {
+    background-color: rgba(255, 23, 68, 0.15); /* Fundo vermelho transparente */
+    border: 2px solid var(--alert-red);
+    color: var(--alert-red);
+}
+
+.btn-danger:hover {
+    background-color: var(--alert-red);
+    color: white; /* Inverte as cores ao passar o mouse */
+    box-shadow: 0 0 15px var(--alert-red); /* Brilho neon vermelho */
+}
+
+/* Botão Azul - Estilo Outline (Processo) */
+.btn-report {
+    background-color: rgba(0, 188, 212, 0.1); /* Fundo azul transparente */
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+}
+
+.btn-report:hover {
+    background-color: var(--neon-blue);
+    color: #121212; /* Texto fica escuro para contraste */
+    box-shadow: 0 0 15px var(--neon-blue); /* Brilho neon azul */
+}
+
+/* --- FOOTER --- */
+footer {
+    margin-top: 40px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+}
+.battery-status { display: flex; align-items: center; justify-content: center; gap: 5px; margin-bottom: 5px;}
+/* --- FIX PARA CELULAR (RESPONSIVIDADE) --- */
+@media (max-width: 480px) {
+    /* Ajusta o cabeçalho para não quebrar */
+    .status-bar {
+        padding: 0 5px; /* Menos borda lateral */
+    }
+
+    /* Força a logo a ficar menor no celular */
+    #logo-impresso {
+        height: 35px !important; /* Reduz de 50px para 35px */
+        width: auto; /* Mantém a proporção */
+    }
+
+    /* Ajusta o texto de status para caber */
+    .connection {
+        font-size: 0.7rem; /* Letra menor */
+        gap: 4px;
+    }
+    
+    .status-text {
+        font-weight: 600;
+    }
+
+    /* Ajusta os botões de ação para ficarem um em cima do outro se precisar */
+    .actions-grid {
+        gap: 10px;
+    }
+    
+    .btn {
+        padding: 10px; /* Botões um pouco menores */
+        font-size: 0.8rem;
+    }
+}
